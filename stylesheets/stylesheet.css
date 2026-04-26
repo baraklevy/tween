@@ -371,6 +371,78 @@ Full-Width Styles
 
 
 /*******************************************************************************
+Projects Hover Effect
+*******************************************************************************/
+
+.projects-list {
+  list-style: none;
+  padding: 0;
+  margin: 30px 0;
+}
+
+.project-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid #ddd;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+  cursor: default;
+}
+
+.projects-list:has(.project-item:hover) .project-item:not(:hover) {
+  opacity: 0.25;
+}
+
+.project-item a {
+  font-size: 28px;
+  font-weight: 700;
+  color: #222;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  transition: color 0.3s ease;
+}
+
+.project-item:hover a {
+  color: #0090ff;
+}
+
+.project-year {
+  font-size: 13px;
+  color: #999;
+  letter-spacing: 1px;
+}
+
+/* Cursor-following image preview */
+.project-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0;
+  transform: scale(0.92) translate(20px, -50%);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  will-change: transform, opacity;
+}
+
+.project-preview.visible {
+  opacity: 1;
+  transform: scale(1) translate(20px, -50%);
+}
+
+.project-preview img {
+  display: block;
+  width: 340px;
+  height: auto;
+  border: none;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  margin: 0;
+  padding: 0;
+}
+
+/*******************************************************************************
 Small Device Styles
 *******************************************************************************/
 
